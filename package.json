@@ -1,0 +1,180 @@
+{
+  "name": "file-grouper",
+  "displayName": "File Grouper",
+  "description": "Group files by task or logic flow and resume them with one click.",
+  "version": "0.1.0",
+  "publisher": "namdang",
+  "license": "MIT",
+  "categories": ["Other"],
+  "keywords": ["tabs", "groups", "workspace", "tasks", "context-switching"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onknight05/file-grouper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onknight05/file-grouper/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fileGrouper",
+          "title": "File Grouper",
+          "icon": "$(folder-library)"
+        }
+      ]
+    },
+    "views": {
+      "fileGrouper": [
+        {
+          "id": "fileGrouper.groups",
+          "name": "Groups",
+          "icon": "$(folder-library)",
+          "contextualTitle": "File Grouper"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "fileGrouper.groups",
+        "contents": "No groups yet.\n[Create Group](command:fileGrouper.createGroup)\n[Snapshot Open Tabs](command:fileGrouper.snapshotOpenTabs)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "fileGrouper.createGroup",
+        "title": "File Grouper: Create Group",
+        "icon": "$(add)"
+      },
+      {
+        "command": "fileGrouper.snapshotOpenTabs",
+        "title": "File Grouper: Snapshot Open Tabs as Group",
+        "icon": "$(save)"
+      },
+      {
+        "command": "fileGrouper.renameGroup",
+        "title": "File Grouper: Rename Group",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "fileGrouper.deleteGroup",
+        "title": "File Grouper: Delete Group",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "fileGrouper.resumeGroup",
+        "title": "File Grouper: Resume Group",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fileGrouper.addCurrentFile",
+        "title": "File Grouper: Add Current File to Group…"
+      },
+      {
+        "command": "fileGrouper.addFileToGroup",
+        "title": "Add to File Grouper Group…"
+      },
+      {
+        "command": "fileGrouper.removeFileFromGroup",
+        "title": "Remove from Group",
+        "icon": "$(close)"
+      },
+      {
+        "command": "fileGrouper.refresh",
+        "title": "File Grouper: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "fileGrouper.moveFileUp",
+        "title": "Move Up",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "fileGrouper.moveFileDown",
+        "title": "Move Down",
+        "icon": "$(arrow-down)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "fileGrouper.createGroup",
+          "when": "view == fileGrouper.groups",
+          "group": "navigation@1"
+        },
+        {
+          "command": "fileGrouper.snapshotOpenTabs",
+          "when": "view == fileGrouper.groups",
+          "group": "navigation@2"
+        },
+        {
+          "command": "fileGrouper.refresh",
+          "when": "view == fileGrouper.groups",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "fileGrouper.resumeGroup",
+          "when": "view == fileGrouper.groups && viewItem == group",
+          "group": "inline@1"
+        },
+        {
+          "command": "fileGrouper.renameGroup",
+          "when": "view == fileGrouper.groups && viewItem == group",
+          "group": "1_modify@1"
+        },
+        {
+          "command": "fileGrouper.deleteGroup",
+          "when": "view == fileGrouper.groups && viewItem == group",
+          "group": "1_modify@2"
+        },
+        {
+          "command": "fileGrouper.moveFileUp",
+          "when": "view == fileGrouper.groups && viewItem == file",
+          "group": "inline@1"
+        },
+        {
+          "command": "fileGrouper.moveFileDown",
+          "when": "view == fileGrouper.groups && viewItem == file",
+          "group": "inline@2"
+        },
+        {
+          "command": "fileGrouper.removeFileFromGroup",
+          "when": "view == fileGrouper.groups && viewItem == file",
+          "group": "inline@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "fileGrouper.addFileToGroup",
+          "when": "!explorerResourceIsFolder",
+          "group": "7_modification"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "fileGrouper.addFileToGroup",
+          "group": "1_close"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0"
+  }
+}
